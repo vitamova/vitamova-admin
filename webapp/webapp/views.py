@@ -1,18 +1,16 @@
+from django.contrib.admin.views.decorators import staff_member_required
 from django.shortcuts import render
+from django.views.decorators.cache import never_cache
+from django.views.decorators.http import require_safe
+
 import db
 
+
+@never_cache
+@require_safe
+@staff_member_required(login_url="login")
 def home(request):
-    users_last_24_hours = db.User().count_by_hours(24)
-    users_last_7_days = db.User().count_by_days(7)
-    users_last_30_days = db.User().count_by_days(30)
-    users_all_time = db.User().count_all()
-    top_users = db.User().top()
-    return render(request, 'home.html',
-        {
-            "users_last_24_hours": users_last_24_hours,
-            "users_last_7_days": users_last_7_days,
-            "users_last_30_days": users_last_30_days,
-            "users_all_time": users_all_time,
-            "top_users": top_users
-        }
-    )
+    with db.User() as users:
+        context = users.summary()
+        context["top_users"] = users.top()
+    return render(request, "home.html", context)
