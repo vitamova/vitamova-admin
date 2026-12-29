@@ -481,13 +481,17 @@
                 <span class="hero-kicker">Vitamova</span>
                 <h1>Usage overview</h1>
                 <p>
-                    Recent sign-ins, registrations and lifetime points.
+                    Recent practice, sign-ins, registrations and lifetime points.
                 </p>
             </div>
         </section>
 
         <section class="hero" aria-label="Recent sign-ins">
             <div class="hero-content">
+                <span class="hero-kicker">Learners who earned points</span>
+                <h2>{{ active_day }} in 24 hours &nbsp; · &nbsp; {{ active_week }} in 7 days &nbsp; · &nbsp; {{ active_month }} in 30 days</h2>
+                <p>Each learner counts once per window. Activities that award no points are excluded.</p>
+                <br>
                 <span class="hero-kicker">Accounts that signed in</span>
                 <h2>{{ login_day }} in 24 hours &nbsp; · &nbsp; {{ login_week }} in 7 days &nbsp; · &nbsp; {{ login_month }} in 30 days</h2>
                 <p>Each account counts once per window based on its latest login. Ongoing sessions can include practice without a new login.</p>

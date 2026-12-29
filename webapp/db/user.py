@@ -33,10 +33,21 @@ class User:
                    COUNT(*) FILTER (WHERE last_login >= NOW() - INTERVAL '30 days')
               FROM auth_user
         """)
-        return dict(zip((
+        counts = dict(zip((
             "users_last_24_hours", "users_last_7_days", "users_last_30_days",
             "users_all_time", "login_day", "login_week", "login_month",
         ), self.cursor.fetchone(), strict=True))
+
+        self.cursor.execute("""
+            SELECT COUNT(DISTINCT user_id) FILTER (WHERE "timestamp" >= NOW() - INTERVAL '24 hours'),
+                   COUNT(DISTINCT user_id) FILTER (WHERE "timestamp" >= NOW() - INTERVAL '7 days'),
+                   COUNT(DISTINCT user_id)
+            FROM points
+            WHERE points > 0 AND "timestamp" BETWEEN NOW() - INTERVAL '30 days' AND NOW()
+        """)
+        counts.update(zip(("active_day", "active_week", "active_month"),
+                          self.cursor.fetchone(), strict=True))
+        return counts
 
     def top(self, limit=10):
         # Get sum of points from the points table for each user
