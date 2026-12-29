@@ -471,19 +471,26 @@
                 </div>
             </div>
 
-            <div class="status-pill">
-                <span class="status-dot" aria-hidden="true"></span>
-                <span>Live user metrics</span>
-            </div>
+            <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}<button class="status-pill" style="cursor:pointer">Sign out</button>
+            </form>
         </header>
 
         <section class="hero">
             <div class="hero-content">
-                <span class="hero-kicker">User acquisition</span>
-                <h1>New user overview</h1>
+                <span class="hero-kicker">Vitamova</span>
+                <h1>Usage overview</h1>
                 <p>
-                    A compact view of recent registrations across the Vitamova platform.
+                    Recent sign-ins, registrations and lifetime points.
                 </p>
+            </div>
+        </section>
+
+        <section class="hero" aria-label="Recent sign-ins">
+            <div class="hero-content">
+                <span class="hero-kicker">Accounts that signed in</span>
+                <h2>{{ login_day }} in 24 hours &nbsp; · &nbsp; {{ login_week }} in 7 days &nbsp; · &nbsp; {{ login_month }} in 30 days</h2>
+                <p>Each account counts once per window based on its latest login. Ongoing sessions can include practice without a new login.</p>
             </div>
         </section>
 
